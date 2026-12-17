@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProtoMotionsViewer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10151c;color:#edf3fc;font:14px system-ui;height:100dvh;display:flex;flex-direction:column}
+header,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,footer{padding:16px 3vw;background:#151c25;border-block:1px solid #29333e}
+strong{font-size:18px;letter-spacing:-.6px}b,input{color:#65e1c2;accent-color:#65e1c2}button,select{border:1px solid #384452;background:#222d39;color:inherit;border-radius:7px;padding:9px;cursor:pointer}
+button:hover{background:#364655}main{position:relative;flex:1;min-height:0}canvas{width:100%;height:100%;display:block}
+#info{position:absolute;left:3%;top:5%;pointer-events:none;color:#afbfce;line-height:1.8;max-width:90%;overflow-wrap:anywhere}
+footer .row{width:100%}#seek{flex:1;min-width:60px}output{font:13px monospace}#play{background:#65e1c2;color:#10211e;width:70px;font-weight:bold}small{margin-left:auto;color:#9bafc0}
+header{display:grid;gap:14px;padding-block:12px 16px}
+.toolbar,.view,.navigation{display:flex;align-items:center;gap:10px}
+.toolbar{justify-content:space-between}
+.view label{display:flex;align-items:center;gap:5px;color:#cbd6e3;font-size:13px}
+.view button,.view select{height:32px;padding:0 10px;background:#19232e}
+.sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end}
+.sources label{display:grid;min-width:0;gap:6px;font-size:12px;font-weight:500;color:#afbfce}
+.sources select,.navigation button{height:40px;border-radius:8px;background-color:#202b38}
+.sources select{width:100%;min-width:0;color:#edf3fc;font:14px system-ui;padding:0 34px 0 12px;text-overflow:ellipsis;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23afbfce' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center}
+.navigation{gap:6px}
+.navigation button{width:40px;padding:0;font:22px/1 system-ui}
+header button:hover,header select:hover{border-color:#60758a;background-color:#293849}
+:focus-visible{outline:2px solid #65e1c2;outline-offset:2px}
+@media(max-width:760px){
+    small{display:none}header,footer{padding:10px 14px;gap:10px}
+    .sources{grid-template-columns:1fr 1fr;gap:10px}
+    .sources label{min-width:0;gap:4px}
+    .sources .motion{grid-column:1/-1;grid-row:2;margin-right:94px}
+    .navigation{grid-column:2;grid-row:2;justify-self:end}
+    .toolbar{flex-wrap:wrap;gap:8px}
+    .view{gap:7px}
+}
+@media(max-width:480px){
+    .view{width:100%;justify-content:space-between}
+    .sources select{font-size:13px;padding-left:9px}
+}
+</style>
+<header>
+<div class="toolbar">
+    <strong>ProtoMotions<b>Viewer</b></strong>
+    <div class="view">
+        <select id="mode" aria-label="Display"><option>Physics</option><option>Skeleton</option></select>
+        <label><input type="checkbox" id="follow" checked> Follow</label>
+        <button id="reset">Reset view</button>
+    </div>
+</div>
+<div class="sources">
+    <label>Dataset<select id="dataset"></select></label>
+    <label>Part<select id="source"></select></label>
+    <label class="motion">Motion<select id="clips"></select></label>
+    <div class="navigation">
+        <button id="prev" aria-label="Previous motion" title="Previous motion">‹</button>
+        <button id="next" aria-label="Next motion" title="Next motion">›</button>
+    </div>
+</div>
+</header>
+<main><canvas></canvas><div id="info">Loading datasets…</div></main>
+<footer><div class="row"><output id="time">0.00 s</output><input id="seek" type="range" min="0" value="0" aria-label="Frame"><output id="frame"></output></div>
+<button id="back">−1</button><button id="play">Play</button><button id="forward">+1</button><select id="rate" aria-label="Speed"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>1.5×</option><option>2×</option></select>
+<small>Drag to orbit · Right drag to pan · Scroll to zoom · Space to play · ← → to step</small></footer>
+<script type="importmap">{"imports":{"three":"/vendor/three.js"}}</script>
+<script type="module" src="/viewer.js"></script></html>
